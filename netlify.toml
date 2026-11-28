@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Proxy all /api/* calls to the Render backend (avoids CORS issues)
+[[redirects]]
+  from = "/api/*"
+  to = "https://datalens-backend-d3mt.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Single-Page Application (SPA) routing fallback - must be LAST
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security and cache headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
